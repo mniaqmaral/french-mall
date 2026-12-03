@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Centre Commercial Virtuel — A1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Base stage & typography */
+    html, body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle presentation stage background */
+    .stage-bg {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.14), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(236, 72, 153, 0.12), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.12), transparent 50%),
+        #f8fafc;
+    }
+
+    /* Realistic smartphone hardware shell */
+    .phone-chassis {
+      background: linear-gradient(145deg, #1e293b 0%, #0f172a 55%, #1e293b 100%);
+      box-shadow:
+        0 28px 60px -15px rgba(15, 23, 42, 0.35),
+        0 0 0 2px rgba(255, 255, 255, 0.12) inset,
+        0 0 0 6px #334155;
+    }
+
+    /* Hide scrollbar cleanly inside phone screen */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Smooth card swipe/drag transition */
+    .swipe-track {
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .swipe-track.dragging {
+      transition: none;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .animate-pop {
+      animation: popIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="stage-bg min-h-screen text-slate-900 flex flex-col">
+
+  <!-- Top Presentation Bar -->
+  <header class="w-full max-w-6xl mx-auto px-4 pt-4 pb-2 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5">
+      <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-indigo-600 text-white font-bold text-sm shadow-sm">
+        FR
+      </span>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900">
+            Centre Commercial Virtuel
+          </h1>
+          <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-indigo-100 text-indigo-700">
+            Niveau A1
+          </span>
+        </div>
+        <p class="text-xs text-slate-500">
+          Bloc 6 • Les achats en ligne • Glissez ou cliquez sur l’écran
+        </p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button
+        id="toggleHelperBtn"
+        type="button"
+        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 shadow-sm transition flex items-center gap-2 cursor-pointer"
+      >
+        <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+        </svg>
+        <span>Aide présentation</span>
+      </button>
+
+      <button
+        id="resetMallBtn"
+        type="button"
+        class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 shadow-sm transition cursor-pointer"
+        title="Réinitialiser"
+      >
+        Réinitialiser
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Presentation Stage -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 py-3 flex flex-col lg:flex-row items-center lg:items-start justify-center gap-6">
+
+    <!-- Left / Center: Smartphone Mockup -->
+    <div class="w-full max-w-[390px] flex flex-col items-center">
+      <div class="phone-chassis w-full rounded-[44px] p-3 sm:p-3.5 relative">
+        <!-- Inner Screen -->
+        <div class="bg-white rounded-[34px] overflow-hidden flex flex-col h-[690px] max-h-[82vh] relative border border-slate-800/40">
+
+          <!-- Top Speaker / Island Bar -->
+          <div class="bg-slate-900 text-white px-5 pt-2.5 pb-2 flex items-center justify-between text-[11px] font-medium select-none shrink-0">
+            <span>09:41</span>
+            <div class="w-24 h-4 bg-black rounded-full flex items-center justify-end px-2">
+              <span class="w-2 h-2 rounded-full bg-indigo-400/70"></span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span>5G</span>
+              <span class="inline-block w-4 h-2.5 border border-white/80 rounded-[3px] p-[1px]">
+                <span class="block w-full h-full bg-emerald-400 rounded-[1px]"></span>
+              </span>
+            </div>
+          </div>
+
+          <!-- App Header -->
+          <div class="px-4 py-2.5 bg-white border-b border-slate-100 flex items-center justify-between shrink-0">
+            <button
+              id="backBtn"
+              type="button"
+              class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              <span id="backBtnLabel">Accueil</span>
+            </button>
+
+            <div class="text-center">
+              <div id="topScreenTitle" class="text-xs font-bold text-slate-900 tracking-tight">
+                Centre Commercial
+              </div>
+              <div id="topScreenSubtitle" class="text-[10px] text-indigo-600 font-medium">
+                Virtuel • A1
+              </div>
+            </div>
+
+            <button
+              id="openCartBtn"
+              type="button"
+              class="relative inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 transition cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+              <span id="cartBadgeCount" class="font-bold">0</span>
+            </button>
+          </div>
+
+          <!-- Toast Notification inside Phone -->
+          <div id="phoneToast" class="hidden absolute top-24 left-1/2 -translate-x-1/2 z-30 bg-slate-900/95 text-white text-xs font-medium px-3.5 py-2 rounded-full shadow-lg whitespace-nowrap animate-pop">
+            Ajouté au panier !
+          </div>
+
+          <!-- Dynamic Phone Content Area -->
+          <div id="phoneBody" class="flex-1 overflow-y-auto no-scrollbar p-4 bg-gradient-to-b from-slate-50/70 to-white">
+            <!-- Rendered dynamically via JS -->
+          </div>
+
+          <!-- Bottom Navigation Bar inside Phone -->
+          <div class="px-3 py-2 bg-white border-t border-slate-100 grid grid-cols-4 gap-1 shrink-0">
+            <button
+              type="button"
+              data-nav="lobby"
+              class="nav-tab flex flex-col items-center py-1 rounded-xl text-[10px] font-semibold text-indigo-600 bg-indigo-50/80 transition cursor-pointer"
+            >
+              <span>🏬</span>
+              <span class="mt-0.5">Hall</span>
+            </button>
+            <button
+              type="button"
+              data-nav="mode"
+              class="nav-tab flex flex-col items-center py-1 rounded-xl text-[10px] font-medium text-slate-500 hover:bg-slate-50 transition cursor-pointer"
+            >
+              <span>👕</span>
+              <span class="mt-0.5">Mode</span>
+            </button>
+            <button
+              type="button"
+              data-nav="food"
+              class="nav-tab flex flex-col items-center py-1 rounded-xl text-[10px] font-medium text-slate-500 hover:bg-slate-50 transition cursor-pointer"
+            >
+              <span>🥐</span>
+              <span class="mt-0.5">Épicerie</span>
+            </button>
+            <button
+              type="button"
+              data-nav="cart"
+              class="nav-tab flex flex-col items-center py-1 rounded-xl text-[10px] font-medium text-slate-500 hover:bg-slate-50 transition cursor-pointer"
+            >
+              <span>🛒</span>
+              <span class="mt-0.5">Panier</span>
+            </button>
+          </div>
+
+          <!-- Home Indicator -->
+          <div class="bg-white pb-2 flex justify-center shrink-0">
+            <div class="w-28 h-1 rounded-full bg-slate-300"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Outside Presentation Controls (Clean & Easy during speech) -->
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-2 w-full">
+        <button
+          id="prevSwipeBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 shadow-sm transition cursor-pointer"
+        >
+          ← Glisser à gauche
+        </button>
+        <button
+          id="nextSwipeBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer"
+        >
+          Glisser à droite →
+        </button>
+      </div>
+    </div>
+
+    <!-- Right: Collapsible Presenter Helper Card (A1 Speech + RU/KK Translation) -->
+    <aside id="presenterPanel" class="w-full max-w-lg bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">
+            Guide de présentation • 6-бөлім
+          </span>
+          <h2 class="text-base font-bold text-slate-900 mt-0.5">
+            Фразы для выступления (уровень А1)
+          </h2>
+        </div>
+        <button
+          id="copySpeechBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 transition cursor-pointer shrink-0"
+        >
+          Копировать текст
+        </button>
+      </div>
+
+      <p id="copyFeedback" class="hidden text-xs text-emerald-600 font-medium mt-2">
+        Текст скопирован в буфер обмена.
+      </p>
+
+      <!-- Step-by-step A1 lines matching the Virtual Mall -->
+      <div class="mt-4 space-y-3 text-sm">
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="text-xs font-semibold text-indigo-700 mb-1">1. Вход в виртуальный ТЦ (Hall)</div>
+          <p class="font-medium text-slate-900">
+            « Maintenant, je présente un centre commercial virtuel sur le téléphone. On visite les boutiques à la maison ! »
+          </p>
+          <p class="text-xs text-slate-500 mt-1">
+            RU: Сейчас я покажу виртуальный ТЦ на телефоне. Мы заходим в магазины из дома! • KK: Қазір мен телефондағы виртуалды сауда орталығын көрсетемін. Үйде отырып дүкендерге кіреміз!
+          </p>
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="text-xs font-semibold text-indigo-700 mb-1">2. Листаем товары (Swipe / Boutiques)</div>
+          <p class="font-medium text-slate-900">
+            « Je regarde les articles. Je voudrais un pull bleu ou des croissants. C’est facile et rapide ! »
+          </p>
+          <p class="text-xs text-slate-500 mt-1">
+            RU: Я смотрю товары. Я хочу синий свитер или круассаны. Это легко и быстро! • KK: Мен тауарларды қараймын. Маған көк жемпір немесе круассан керек. Бұл оңай әрі жылдам!
+          </p>
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="text-xs font-semibold text-indigo-700 mb-1">3. Корзина и заказ (Le panier & Commande)</div>
+          <p class="font-medium text-slate-900">
+            « Je mets dans le panier et je commande à la maison. Livraison rapide ! Merci ! »
+          </p>
+          <p class="text-xs text-slate-500 mt-1">
+            RU: Я кладу в корзину и заказываю домой. Быстрая доставка! Спасибо! • KK: Себетке саламын және үйге тапсырыс беремін. Жылдам жеткізу! Рақмет!
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick A1 Vocabulary Chips -->
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <div class="text-xs font-semibold text-slate-600 mb-2">Ключевые слова А1:</div>
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-medium">en ligne — онлайн</span>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-medium">le panier — корзина</span>
+          <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 font-medium">commander — заказывать</span>
+          <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 font-medium">la livraison — доставка</span>
+          <span class="px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 font-medium">rapide et pratique — быстро и удобно</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    /**
+     * Data model for the Virtual Shopping Mall (A1 French level).
+     * Each department contains simple items, A1 phrases, prices, and custom SVG artwork.
+     */
+    const MALL_DATA = {
+      mode: {
+        id: 'mode',
+        name: 'Mode & Vêtements',
+        frTag: 'La boutique de mode',
+        ruSubtitle: 'Одежда',
+        kkSubtitle: 'Киім',
+        badgeClass: 'bg-pink-100 text-pink-700',
+        accentGradient: 'from-pink-500 to-rose-500',
+        items: [
+          {
+            id: 'pull-bleu',
+            title: 'Un pull bleu',
+            ru: 'синий свитер',
+            kk: 'көк жемпір',
+            price: 25,
+            phrase: 'Je voudrais un pull bleu.',
+            phraseTrans: 'Я хочу синий свитер. / Маған көк жемпір керек.',
+            color: '#3b82f6',
+            bgSoft: '#eff6ff',
+            svgType: 'sweater'
+          },
+          {
+            id: 'robe-rouge',
+            title: 'Une robe rouge',
+            ru: 'красное платье',
+            kk: 'қызыл көйлек',
+            price: 35,
+            phrase: 'C’est une jolie robe rouge.',
+            phraseTrans: 'Это красивое красное платье. / Бұл әдемі қызыл көйлек.',
+            color: '#ef4444',
+            bgSoft: '#fef2f2',
+            svgType: 'dress'
+          },
+          {
+            id: 'baskets',
+            title: 'Des baskets',
+            ru: 'кроссовки',
+            kk: 'кроссовки',
+            price: 40,
+            phrase: 'J’aime ces baskets !',
+            phraseTrans: 'Мне нравятся эти кроссовки! / Маған мына кроссовки ұнайды!',
+            color: '#10b981',
+            bgSoft: '#ecfdf5',
+            svgType: 'sneakers'
+          }
+        ]
+      },
+      food: {
+        id: 'food',
+        name: 'Épicerie & Pain',
+        frTag: 'L’alimentation en ligne',
+        ruSubtitle: 'Продукты и выпечка',
+        kkSubtitle: 'Азық-түлік және нан',
+        badgeClass: 'bg-amber-100 text-amber-800',
+        accentGradient: 'from-amber-500 to-orange-500',
+        items: [
+          {
+            id: 'croissants',
+            title: 'Des croissants',
+            ru: 'круассаны',
+            kk: 'круассандар',
+            price: 6,
+            phrase: 'Je commande des croissants.',
+            phraseTrans: 'Я заказываю круассаны. / Мен круассанға тапсырыс беремін.',
+            color: '#d97706',
+            bgSoft: '#fffbeb',
+            svgType: 'croissant'
+          },
+          {
+            id: 'pain-frais',
+            title: 'Du pain frais',
+            ru: 'свежий хлеб / багет',
+            kk: 'жаңа піскен нан',
+            price: 3,
+            phrase: 'Le pain est frais et bon.',
+            phraseTrans: 'Хлеб свежий и вкусный. / Нан жаңа піскен әрі дәмді.',
+            color: '#b45309',
+            bgSoft: '#fef3c7',
+            svgType: 'bread'
+          },
+          {
+            id: 'fromage',
+            title: 'Du fromage',
+            ru: 'сыр',
+            kk: 'ірімшік',
+            price: 8,
+            phrase: 'C’est huit euros.',
+            phraseTrans: 'Это восемь евро. / Бұл сегіз еуро.',
+            color: '#eab308',
+            bgSoft: '#fefce8',
+            svgType: 'cheese'
+          }
+        ]
+      },
+      books: {
+        id: 'books',
+        name: 'Livres & Culture',
+        frTag: 'La librairie en ligne',
+        ruSubtitle: 'Книги и блокноты',
+        kkSubtitle: 'Кітаптар мен дәптерлер',
+        badgeClass: 'bg-indigo-100 text-indigo-700',
+        accentGradient: 'from-indigo-500 to-violet-600',
+        items: [
+          {
+            id: 'livre-fr',
+            title: 'Un livre en français',
+            ru: 'книга на французском',
+            kk: 'французша кітап',
+            price: 14,
+            phrase: 'Je cherche un livre.',
+            phraseTrans: 'Я ищу книгу. / Мен кітап іздеп жүрмін.',
+            color: '#4f46e5',
+            bgSoft: '#eef2ff',
+            svgType: 'book'
+          },
+          {
+            id: 'cahier',
+            title: 'Un joli cahier',
+            ru: 'красивая тетрадь',
+            kk: 'әдемі дәптер',
+            price: 5,
+            phrase: 'C’est pratique pour l’école.',
+            phraseTrans: 'Это удобно для учёбы. / Бұл оқуға ыңғайлы.',
+            color: '#0ea5e9',
+            bgSoft: '#f0f9ff',
+            svgType: 'notebook'
+          },
+          {
+            id: 'bd',
+            title: 'Une bande dessinée',
+            ru: 'комикс',
+            kk: 'комикс',
+            price: 12,
+            phrase: 'Livraison rapide à la maison.',
+            phraseTrans: 'Быстрая доставка домой. / Үйге жылдам жеткізу.',
+            color: '#8b5cf6',
+            bgSoft: '#f5f3ff',
+            svgType: 'comic'
+          }
+        ]
+      }
+    };
+
+    /**
+     * Application state
+     */
+    const state = {
+      screen: 'lobby', // 'lobby' | 'shop' | 'cart' | 'orderSuccess'
+      activeShopId: 'mode',
+      itemIndex: 0,
+      cart: [], // Array of { item, shopId, qty }
+      showTranslations: true,
+      lastOrderTotal: 0
+    };
+
+    /**
+     * Generates clean custom SVG illustrations for items so there are never broken image URLs.
+     */
+    function renderItemSvg(svgType, color) {
+      switch (svgType) {
+        case 'sweater':
+          return `
+            <svg viewBox="0 0 120 100" class="w-28 h-24 mx-auto drop-shadow-sm">
+              <path d="M36 22 L48 14 Q60 22 72 14 L84 22 L104 38 L92 54 L80 44 L80 86 L40 86 L40 44 L28 54 L16 38 Z" fill="${color}" rx="6"/>
+              <path d="M48 14 Q60 24 72 14" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+            </svg>`;
+        case 'dress':
+          return `
+            <svg viewBox="0 0 120 100" class="w-28 h-24 mx-auto drop-shadow-sm">
+              <path d="M46 16 L52 28 L68 28 L74 16 L84 22 L78 44 L96 86 L24 86 L42 44 L36 22 Z" fill="${color}"/>
+              <line x1="42" y1="44" x2="78" y2="44" stroke="#ffffff" stroke-width="2.5" opacity="0.7"/>
+            </svg>`;
+        case 'sneakers':
+          return `
+            <svg viewBox="0 0 120 100" class="w-28 h-24 mx-auto drop-shadow-sm">
+              <path d="M20 68 L100 68 L100 78 L20 78 Z" fill="#e2e8f0"/>
+              <path d="M24 68 L28 42 L48 46 L62 32 L76 48 L98 56 L98 68 Z" fill="${color}"/>
+              <path d="M56 38 L64 46 M62 34 L70 42" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>`;
+        case 'croissant':
+          return `
+            <svg viewBox="0 0 120 100" class="w-28 h-24 mx-auto drop-shadow-sm">
+              <path d="M20 60 Q25 36 44 42 Q60 32 76 42 Q95 36 100 60 Q94 74 78 68 Q60 76 42 68 Q26 74 20 60 Z" fill="${color}"/>
+              <path d="M44 42 L42 68 M60 36 L60 72 M76 42 L78 68" stroke="#fef3c7" stroke-width="2" opacity="0.65"/>
+            </svg>`;
+        case 'bread':
+          return `
+            <svg viewBox="0 0 120 100" class="w-28 h-24 mx-auto drop-shadow-sm">
+              <path d="M20 66 Q22 36 60 36 Q98 36 100 66 Q100 76 90 76 L30 76 Q20 76 20 66 Z" fill="${color}"/>
+              <path d="M40 42 L48 56 M60 40 L66 56 M80 42 L84 56" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/>
+            </svg>`;
+        case 'cheese':
+          return `
+            <svg viewBox="0 0 120 100" class="w-28 h-24 mx-auto drop-shadow-sm">
+              <polygon points="22,74 98,74 98,42 22,56" fill="${color}"/>
+              <polygon points="22,56 98,42 74,24 22,56" fill="#fde047"/>
+              <circle cx="46" cy="64" r="5" fill="#ca8a04" opacity="0.5"/>
+              <circle cx="76" cy="58" r="6" fill="#ca8a04" opacity="0.5"/>
+              <circle cx="64" cy="69" r="3.5" fill="#ca8a04" opacity="0.5"/>
+            </svg>`;
+        case 'book':
+          return `
+            <svg viewBox="0 0 120 100" class="w-28 h-24 mx-auto drop-shadow-sm">
+              <rect x="28" y="18" width="64" height="66" rx="6" fill="${color}"/>
+              <rect x="36" y="18" width="56" height="66" rx="4" fill="#ffffff" opacity="0.18"/>
+              <line x1="46" y1="38" x2="80" y2="38" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+              <line x1="46" y1="50" x2="72" y2="50" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+            </svg>`;
+        case 'notebook':
+          return `
+            <svg viewBox="0 0 120 100" class="w-28 h-24 mx-auto drop-shadow-sm">
+              <rect x="30" y="18" width="60" height="66" rx="6" fill="${color}"/>
+              <circle cx="34" cy="28" r="2.5" fill="#ffffff"/>
+              <circle cx="34" cy="42" r="2.5" fill="#ffffff"/>
+              <circle cx="34" cy="56" r="2.5" fill="#ffffff"/>
+              <circle cx="34" cy="70" r="2.5" fill="#ffffff"/>
+              <rect x="46" y="32" width="32" height="14" rx="3" fill="#ffffff" opacity="0.25"/>
+            </svg>`;
+        default:
+          return `
+            <svg viewBox="0 0 120 100" class="w-28 h-24 mx-auto drop-shadow-sm">
+              <rect x="24" y="20" width="72" height="60" rx="8" fill="${color}"/>
+              <polygon points="60,30 65,43 79,43 68,51 72,64 60,56 48,64 52,51 41,43 55,43" fill="#fde047"/>
+            </svg>`;
+      }
+    }
+
+    /**
+     * Shows a brief toast message inside the phone screen.
+     */
+    function showPhoneToast(text) {
+      const toast = document.getElementById('phoneToast');
+      if (!toast) return;
+      toast.textContent = text;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 1500);
+    }
+
+    /**
+     * Adds or increments an item in the cart.
+     */
+    function addToCart(shopId, itemId) {
+      try {
+        const shop = MALL_DATA[shopId];
+        if (!shop) return;
+        const item = shop.items.find((i) => i.id === itemId);
+        if (!item) return;
+
+        const existing = state.cart.find((entry) => entry.item.id === item.id);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          state.cart.push({ item, shopId, qty: 1 });
+        }
+
+        updateCartBadge();
+        showPhoneToast(`+ ${item.title} (${item.price} €)`);
+      } catch (err) {
+        console.error('Error adding to cart:', err);
+      }
+    }
+
+    /**
+     * Updates cart item quantity or removes it if quantity reaches 0.
+     */
+    function changeCartQty(itemId, delta) {
+      const idx = state.cart.findIndex((e) => e.item.id === itemId);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) {
+        state.cart.splice(idx, 1);
+      }
+      updateCartBadge();
+      render();
+    }
+
+    /**
+     * Computes total items count and euro price in cart.
+     */
+    function getCartSummary() {
+      let totalCount = 0;
+      let totalPrice = 0;
+      for (const entry of state.cart) {
+        totalCount += entry.qty;
+        totalPrice += entry.qty * entry.item.price;
+      }
+      return { totalCount, totalPrice };
+    }
+
+    function updateCartBadge() {
+      const { totalCount } = getCartSummary();
+      const badge = document.getElementById('cartBadgeCount');
+      if (badge) badge.textContent = String(totalCount);
+    }
+
+    /**
+     * Navigates to a given screen ('lobby', 'shop', 'cart', 'orderSuccess').
+     */
+    function navigateTo(screen, shopId = null) {
+      state.screen = screen;
+      if (shopId && MALL_DATA[shopId]) {
+        state.activeShopId = shopId;
+        state.itemIndex = 0;
+      }
+      render();
+    }
+
+    /**
+     * Moves item carousel index inside the active boutique.
+     */
+    function stepShopItem(direction) {
+      if (state.screen !== 'shop') {
+        // If in lobby, jump straight into Mode boutique so swiping feels responsive anywhere
+        navigateTo('shop', 'mode');
+        return;
+      }
+      const shop = MALL_DATA[state.activeShopId];
+      const count = shop.items.length;
+      state.itemIndex = (state.itemIndex + direction + count) % count;
+      render();
+    }
+
+    /**
+     * Renders the Lobby ("Bienvenue au Centre Commercial Virtuel").
+     */
+    function renderLobbyHtml() {
+      return `
+        <div class="space-y-3.5">
+          <!-- Hero Banner -->
+          <div class="rounded-2xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-violet-700 text-white p-4 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider bg-white/15 px-2.5 py-0.5 rounded-full">
+                En ligne • 24h/24
+              </span>
+              <span class="text-xs opacity-90">🇫🇷 A1</span>
+            </div>
+            <h2 class="text-lg font-extrabold leading-snug mt-2">
+              Bienvenue au Centre Commercial Virtuel !
+            </h2>
+            <p class="text-xs text-indigo-100 mt-1">
+              On achète sur le téléphone, à la maison. Choisissez une boutique :
+            </p>
+          </div>
+
+          <!-- Boutiques Grid -->
+          <div class="space-y-2.5">
+            ${Object.values(MALL_DATA).map((shop, index) => `
+              <button
+                type="button"
+                data-open-shop="${shop.id}"
+                class="w-full text-left p-3.5 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200/80 shadow-xs transition flex items-center justify-between gap-3 cursor-pointer"
+              >
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${shop.accentGradient} text-white flex items-center justify-center text-lg font-bold shadow-xs shrink-0">
+                    ${index + 1}
+                  </div>
+                  <div>
+                    <div class="font-bold text-sm text-slate-900">${shop.name}</div>
+                    <div class="text-xs text-slate-500">${shop.ruSubtitle} • ${shop.kkSubtitle}</div>
+                  </div>
+                </div>
+                <span class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg shrink-0">
+                  Entrer →
+                </span>
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Quick A1 Tip -->
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100 text-xs text-emerald-900">
+            <span class="font-bold">Phrase clé A1 :</span> « Je commande à la maison. C’est rapide et pratique ! »
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Renders an interactive Boutique view with swipe/drag carousel.
+     */
+    function renderShopHtml() {
+      const shop = MALL_DATA[state.activeShopId];
+      const items = shop.items;
+      const currentItem = items[state.itemIndex] || items[0];
+
+      return `
+        <div class="space-y-3">
+          <!-- Boutique Switcher Pills -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            ${Object.values(MALL_DATA).map((s) => {
+              const active = s.id === shop.id;
+              return `
+                <button
+                  type="button"
+                  data-open-shop="${s.id}"
+                  class="px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap transition cursor-pointer ${
+                    active
+                      ? 'bg-slate-900 text-white'
+                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  }"
+                >
+                  ${s.name.split('&')[0].trim()}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Swipeable Card Container -->
+          <div id="swipeStage" class="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs">
+            <div id="swipeTrack" class="swipe-track flex w-full">
+              ${items.map((item) => `
+                <div class="w-full shrink-0 p-4">
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${shop.badgeClass}">
+                      ${shop.frTag}
+                    </span>
+                    <span class="text-sm font-extrabold text-slate-900 bg-slate-100 px-2.5 py-0.5 rounded-lg">
+                      ${item.price} €
+                    </span>
+                  </div>
+
+                  <!-- Visual Artwork -->
+                  <div class="rounded-2xl py-4 my-2" style="background-color: ${item.bgSoft};">
+                    ${renderItemSvg(item.svgType, item.color)}
+                  </div>
+
+                  <!-- Item Title & A1 Phrase -->
+                  <div class="mt-2">
+                    <h3 class="text-base font-extrabold text-slate-900">${item.title}</h3>
+                    <p class="text-xs text-slate-500">${item.ru} • ${item.kk}</p>
+                  </div>
+
+                  <div class="mt-2.5 p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-100/80">
+                    <p class="text-xs font-semibold text-indigo-950">« ${item.phrase} »</p>
+                    ${state.showTranslations ? `<p class="text-[11px] text-indigo-700/85 mt-0.5">${item.phraseTrans}</p>` : ''}
+                  </div>
+
+                  <!-- Add to Cart Button -->
+                  <button
+                    type="button"
+                    data-add-item="${item.id}"
+                    class="mt-3 w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-xs font-bold shadow-xs transition cursor-pointer"
+                  >
+                    Ajouter au panier • ${item.price} €
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Carousel Dots & Swipe Hint -->
+          <div class="flex items-center justify-between px-1">
+            <span class="text-[11px] text-slate-400 font-medium">
+              ← Glissez ou cliquez →
+            </span>
+            <div class="flex items-center gap-1.5">
+              ${items.map((_, idx) => `
+                <button
+                  type="button"
+                  data-dot-index="${idx}"
+                  aria-label="Article ${idx + 1}"
+                  class="h-2 rounded-full transition-all cursor-pointer ${
+                    idx === state.itemIndex ? 'w-5 bg-indigo-600' : 'w-2 bg-slate-300'
+                  }"
+                ></button>
+              `).join('')}
+            </div>
+            <button
+              type="button"
+              id="goToCartFromShopBtn"
+              class="text-[11px] font-bold text-indigo-600 hover:underline cursor-pointer"
+            >
+              Voir panier →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Renders the Shopping Cart ("Le panier") and order button.
+     */
+    function renderCartHtml() {
+      const { totalCount, totalPrice } = getCartSummary();
+
+      if (state.cart.length === 0) {
+        return `
+          <div class="h-full flex flex-col items-center justify-center text-center py-8 px-2">
+            <div class="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center text-3xl mb-3">
+              🛒
+            </div>
+            <h3 class="text-base font-bold text-slate-900">Le panier est vide</h3>
+            <p class="text-xs text-slate-500 mt-1 max-w-[220px]">
+              Choisissez un article dans une boutique pour commander en ligne.
+            </p>
+            <button
+              type="button"
+              data-open-shop="mode"
+              class="mt-4 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition cursor-pointer"
+            >
+              Aller à la boutique
+            </button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-slate-900">Le panier (${totalCount})</h3>
+            <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+              Livraison rapide
+            </span>
+          </div>
+
+          <div class="space-y-2">
+            ${state.cart.map((entry) => `
+              <div class="p-3 rounded-2xl bg-white border border-slate-200/80 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-bold text-slate-900">${entry.item.title}</div>
+                  <div class="text-[11px] text-slate-500">${entry.item.price} € × ${entry.qty} = <span class="font-semibold text-slate-700">${entry.item.price * entry.qty} €</span></div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    data-qty-delta="-1"
+                    data-item-id="${entry.item.id}"
+                    class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs cursor-pointer"
+                  >−</button>
+                  <span class="text-xs font-bold w-4 text-center">${entry.qty}</span>
+                  <button
+                    type="button"
+                    data-qty-delta="1"
+                    data-item-id="${entry.item.id}"
+                    class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs cursor-pointer"
+                  >+</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Total & Checkout -->
+          <div class="p-3.5 rounded-2xl bg-slate-900 text-white space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-slate-300">Adresse :</span>
+              <span class="font-semibold">À la maison 🏠</span>
+            </div>
+            <div class="flex items-center justify-between text-sm font-extrabold border-t border-white/15 pt-2">
+              <span>Total :</span>
+              <span>${totalPrice} €</span>
+            </div>
+            <button
+              id="checkoutOrderBtn"
+              type="button"
+              class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-xs transition cursor-pointer"
+            >
+              Commander à la maison ✓
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Renders order confirmation screen.
+     */
+    function renderOrderSuccessHtml() {
+      return `
+        <div class="h-full flex flex-col items-center justify-center text-center py-6 px-3 animate-pop">
+          <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mb-3">
+            ✓
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-900">Commande validée !</h3>
+          <p class="text-xs text-slate-600 mt-1.5">
+            Total payé en ligne : <span class="font-bold text-slate-900">${state.lastOrderTotal} €</span>
+          </p>
+          <div class="mt-3 p-3 rounded-xl bg-indigo-50 border border-indigo-100 text-xs text-indigo-950 w-full">
+            <p class="font-bold">« C’est rapide, facile et pratique ! »</p>
+            <p class="text-[11px] text-indigo-700 mt-0.5">Livraison à la maison • Доставка домой • Үйге жеткізу</p>
+          </div>
+          <button
+            type="button"
+            data-nav="lobby"
+            class="mt-5 w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition cursor-pointer"
+          >
+            Retour au Centre Commercial
+          </button>
+        </div>
+      `;
+    }
+
+    /**
+     * Updates top header labels and bottom tab active styling.
+     */
+    function updateHeaderAndTabs() {
+      const titleEl = document.getElementById('topScreenTitle');
+      const subEl = document.getElementById('topScreenSubtitle');
+      const backLabelEl = document.getElementById('backBtnLabel');
+
+      if (state.screen === 'lobby') {
+        titleEl.textContent = 'Centre Commercial';
+        subEl.textContent = 'Virtuel • A1';
+        backLabelEl.textContent = 'Hall';
+      } else if (state.screen === 'shop') {
+        const shop = MALL_DATA[state.activeShopId];
+        titleEl.textContent = shop.name;
+        subEl.textContent = shop.frTag;
+        backLabelEl.textContent = 'Hall';
+      } else if (state.screen === 'cart') {
+        titleEl.textContent = 'Le panier';
+        subEl.textContent = 'Votre commande';
+        backLabelEl.textContent = 'Boutique';
+      } else {
+        titleEl.textContent = 'Merci !';
+        subEl.textContent = 'En route';
+        backLabelEl.textContent = 'Hall';
+      }
+
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        const target = btn.getAttribute('data-nav');
+        const isActive =
+          (state.screen === 'lobby' && target === 'lobby') ||
+          (state.screen === 'shop' && target === state.activeShopId) ||
+          (state.screen === 'cart' && target === 'cart');
+
+        btn.classList.toggle('text-indigo-600', isActive);
+        btn.classList.toggle('bg-indigo-50/80', isActive);
+        btn.classList.toggle('font-semibold', isActive);
+        btn.classList.toggle('text-slate-500', !isActive);
+        btn.classList.toggle('font-medium', !isActive);
+      });
+    }
+
+    /**
+     * Attaches touch/mouse swipe/drag listeners to the active boutique card track.
+     */
+    function attachSwipeListeners() {
+      if (state.screen !== 'shop') return;
+      const stage = document.getElementById('swipeStage');
+      const track = document.getElementById('swipeTrack');
+      if (!stage || !track) return;
+
+      const shop = MALL_DATA[state.activeShopId];
+      const count = shop.items.length;
+
+      // Position track to active item
+      track.style.transform = `translateX(-${state.itemIndex * 100}%)`;
+
+      let startX = 0;
+      let deltaX = 0;
+      let isDragging = false;
+
+      const onStart = (clientX) => {
+        startX = clientX;
+        deltaX = 0;
+        isDragging = true;
+        track.classList.add('dragging');
+      };
+
+      const onMove = (clientX) => {
+        if (!isDragging) return;
+        deltaX = clientX - startX;
+        const stageWidth = stage.clientWidth || 320;
+        const basePercent = -state.itemIndex * 100;
+        const dragPercent = (deltaX / stageWidth) * 100;
+        track.style.transform = `translateX(${basePercent + dragPercent}%)`;
+      };
+
+      const onEnd = () => {
+        if (!isDragging) return;
+        isDragging = false;
+        track.classList.remove('dragging');
+
+        if (deltaX < -55 && state.itemIndex < count - 1) {
+          state.itemIndex += 1;
+        } else if (deltaX > 55 && state.itemIndex > 0) {
+          state.itemIndex -= 1;
+        }
+        render();
+      };
+
+      // Touch events
+      stage.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) onStart(e.touches[0].clientX);
+      }, { passive: true });
+
+      stage.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 1) onMove(e.touches[0].clientX);
+      }, { passive: true });
+
+      stage.addEventListener('touchend', onEnd);
+
+      // Mouse drag events for desktop/trackpad presentation
+      stage.addEventListener('mousedown', (e) => {
+        // Avoid hijacking direct clicks on buttons inside cards
+        if (e.target.closest('button')) return;
+        onStart(e.clientX);
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (isDragging) onMove(e.clientX);
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (isDragging) onEnd();
+      });
+    }
+
+    /**
+     * Main render routine for phone screen body.
+     */
+    function render() {
+      const body = document.getElementById('phoneBody');
+      if (!body) return;
+
+      if (state.screen === 'lobby') {
+        body.innerHTML = renderLobbyHtml();
+      } else if (state.screen === 'shop') {
+        body.innerHTML = renderShopHtml();
+      } else if (state.screen === 'cart') {
+        body.innerHTML = renderCartHtml();
+      } else {
+        body.innerHTML = renderOrderSuccessHtml();
+      }
+
+      updateHeaderAndTabs();
+      attachSwipeListeners();
+    }
+
+    // Event delegation for dynamic buttons inside phone screen
+    document.getElementById('phoneBody').addEventListener('click', (e) => {
+      const shopBtn = e.target.closest('[data-open-shop]');
+      if (shopBtn) {
+        navigateTo('shop', shopBtn.getAttribute('data-open-shop'));
+        return;
+      }
+
+      const addBtn = e.target.closest('[data-add-item]');
+      if (addBtn && state.screen === 'shop') {
+        addToCart(state.activeShopId, addBtn.getAttribute('data-add-item'));
+        return;
+      }
+
+      const dotBtn = e.target.closest('[data-dot-index]');
+      if (dotBtn && state.screen === 'shop') {
+        state.itemIndex = Number(dotBtn.getAttribute('data-dot-index')) || 0;
+        render();
+        return;
+      }
+
+      if (e.target.closest('#goToCartFromShopBtn')) {
+        navigateTo('cart');
+        return;
+      }
+
+      const qtyBtn = e.target.closest('[data-qty-delta]');
+      if (qtyBtn) {
+        const delta = Number(qtyBtn.getAttribute('data-qty-delta')) || 0;
+        const itemId = qtyBtn.getAttribute('data-item-id');
+        changeCartQty(itemId, delta);
+        return;
+      }
+
+      if (e.target.closest('#checkoutOrderBtn')) {
+        const { totalPrice } = getCartSummary();
+        state.lastOrderTotal = totalPrice;
+        state.cart = [];
+        updateCartBadge();
+        navigateTo('orderSuccess');
+        return;
+      }
+
+      const navBtn = e.target.closest('[data-nav]');
+      if (navBtn) {
+        navigateTo(navBtn.getAttribute('data-nav'));
+      }
+    });
+
+    // Top bar & bottom nav listeners
+    document.getElementById('backBtn').addEventListener('click', () => {
+      if (state.screen === 'cart') {
+        navigateTo('shop', state.activeShopId);
+      } else {
+        navigateTo('lobby');
+      }
+    });
+
+    document.getElementById('openCartBtn').addEventListener('click', () => {
+      navigateTo('cart');
+    });
+
+    document.querySelectorAll('.nav-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-nav');
+        if (target === 'lobby' || target === 'cart') {
+          navigateTo(target);
+        } else {
+          navigateTo('shop', target);
+        }
+      });
+    });
+
+    // External swipe buttons & keyboard arrows for smooth live presentation
+    document.getElementById('prevSwipeBtn').addEventListener('click', () => stepShopItem(-1));
+    document.getElementById('nextSwipeBtn').addEventListener('click', () => stepShopItem(1));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') stepShopItem(-1);
+      if (e.key === 'ArrowRight') stepShopItem(1);
+    });
+
+    // Presenter helper toggle & reset
+    document.getElementById('toggleHelperBtn').addEventListener('click', () => {
+      const panel = document.getElementById('presenterPanel');
+      if (panel) panel.classList.toggle('hidden');
+    });
+
+    document.getElementById('resetMallBtn').addEventListener('click', () => {
+      state.screen = 'lobby';
+      state.activeShopId = 'mode';
+      state.itemIndex = 0;
+      state.cart = [];
+      state.lastOrderTotal = 0;
+      updateCartBadge();
+      render();
+      showPhoneToast('Réinitialisé');
+    });
+
+    // Copy A1 speech lines cleanly without alert()
+    document.getElementById('copySpeechBtn').addEventListener('click', () => {
+      const speechText = [
+        'Maintenant, je présente un centre commercial virtuel sur le téléphone. On visite les boutiques à la maison !',
+        'Je regarde les articles. Je voudrais un pull bleu ou des croissants. C’est facile et rapide !',
+        'Je mets dans le panier et je commande à la maison. Livraison rapide ! Merci !'
+      ].join('\n');
+
+      const feedback = document.getElementById('copyFeedback');
+      try {
+        const tempTextarea = document.createElement('textarea');
+        tempTextarea.value = speechText;
+        tempTextarea.setAttribute('readonly', '');
+        tempTextarea.style.position = 'absolute';
+        tempTextarea.style.left = '-9999px';
+        document.body.appendChild(tempTextarea);
+        tempTextarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempTextarea);
+      } catch (err) {
+        console.error('Copy fallback failed:', err);
+      }
+
+      if (feedback) {
+        feedback.classList.remove('hidden');
+        setTimeout(() => feedback.classList.add('hidden'), 2000);
+      }
+    });
+
+    // Initial render
+    window.addEventListener('DOMContentLoaded', () => {
+      updateCartBadge();
+      render();
+    });
+  </script>
+</body>
+</html>
